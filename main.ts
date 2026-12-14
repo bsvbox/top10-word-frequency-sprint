@@ -9,12 +9,14 @@
 // by count descending, ties by byte order of the word.
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
-const names = readdirSync('/input');
+const inputDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outputDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const names = readdirSync(inputDir);
 let id = '';
 for (const name of names) {
   if (name.endsWith('.in')) { id = name.slice(0, -3); break; }
 }
-const buf = readFileSync('/input/' + id + '.in');
+const buf = readFileSync(inputDir + '/' + id + '.in');
 const n = buf.length;
 
 // Table sized from the file, grown at 2/3 load.
@@ -148,4 +150,4 @@ let out = '';
 for (const j of best) {
   out += buf.toString('latin1', starts[j], starts[j] + lens[j]) + ' ' + counts[j] + '\n';
 }
-writeFileSync('/output/' + id + '.out', out);
+writeFileSync(outputDir + '/' + id + '.out', out);
